@@ -57,7 +57,7 @@
 
     <!-- 상단 헤더 -->
     <header class="bg-slate-900 text-white shadow-md">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div class="flex items-start sm:items-center gap-3.5">
                     <div class="bg-blue-700/30 border border-blue-500/40 p-3 rounded-xl text-blue-300 shrink-0">
@@ -84,7 +84,7 @@
 
         <!-- 네비게이션 탭 (학생·졸업생 전용: 대여 신청하기 / 내 신청 상태 조회) -->
         <div id="student-nav-bar" class="bg-white border-b border-slate-200 text-slate-600">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
                 <div class="flex space-x-6 sm:space-x-8">
                     <button id="tab-btn-apply" onclick="switchTab('apply')" class="py-3.5 px-2 text-sm sm:text-base font-medium flex items-center gap-2 tab-active transition-colors focus:outline-none">
                         <i class="fa-regular fa-calendar-check"></i>
@@ -105,7 +105,7 @@
 
         <!-- 관리자 모드 상단 전용 바 (인증 후에만 표시) -->
         <div id="admin-nav-bar" class="hidden bg-slate-800 border-b border-slate-700 text-white">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
                     <span class="bg-amber-500 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-md flex items-center gap-1.5">
                         <i class="fa-solid fa-shield-halved"></i> 조교 관리자 모드
@@ -131,7 +131,7 @@
     </header>
 
     <!-- 메인 컨텐츠 영역 -->
-    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
         <!-- ==========================================
              TAB 1: 공간 대여 신청 화면 (학생/졸업생용)
@@ -144,25 +144,25 @@
                 <div class="text-sm text-slate-700 space-y-1">
                     <h2 class="font-bold text-blue-950 text-base">공간 대여 운영 기간 및 이용 수칙 안내</h2>
                     <ul class="list-disc list-inside space-y-1 text-slate-700">
-                        <li>장소별로 <strong>운영 가능 기간이 다르므로</strong> 아래 카드를 먼저 선택하여 호실 위치와 허용 기간을 확인해주세요.</li>
-                        <li>이용 시간은 <strong>1시간 단위</strong>로 운영되며, 연속 이용을 원하실 경우 여러 시간대를 한 번에 복수 선택하여 신청하실 수 있습니다.</li>
+                        <li>장소별로 <strong>운영 가능 기간 및 요일·시간이 다르므로</strong> 아래 카드를 먼저 선택하여 호실 위치와 허용 기간을 확인해주세요.</li>
+                        <li><strong>임용고사실(1413호)</strong>(09:00~17:00) 및 <strong>지정 강의실(1429호·1430호)</strong>(09:00~16:30)은 <strong>평일만 대여 가능하며 주말 및 공휴일은 대여가 불가</strong>합니다.</li>
                         <li><strong>퇴실 시 유의사항:</strong> 칠판 판서 지우기, 냉난방기 및 조명 전원 OFF, 문단속을 철저히 해주시기 바랍니다.</li>
                     </ul>
                 </div>
             </div>
 
-            <!-- STEP 1: 대여 장소 선택 -->
+            <!-- STEP 1: 대여 장소 선택 (총 5개 카드) -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4">
                     <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
                         <span class="bg-blue-900 text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold">1</span>
-                        대여 장소 선택
+                        대여 장소 선택 (5개 공간)
                     </h3>
-                    <span class="text-xs text-slate-500 font-medium">* 장소를 클릭하면 호실 위치, 전경 사진 및 대여 기간이 자동 설정됩니다</span>
+                    <span class="text-xs text-slate-500 font-medium">* 장소를 클릭하면 호실 위치, 전경 사진, 허용 요일 및 대여 시간이 자동 설정됩니다</span>
                 </div>
 
-                <!-- 4개 장소 카드 그리드 -->
-                <div id="space-cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- 5개 장소 카드 그리드 -->
+                <div id="space-cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
                     <!-- JS로 동적 렌더링 -->
                 </div>
             </div>
@@ -188,8 +188,8 @@
                                 </div>
                             </div>
                             <div class="sm:text-right">
-                                <span class="text-xs text-slate-500 block">운영 허용 기간</span>
-                                <span id="selected-space-period" class="text-xs font-semibold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-md inline-block mt-0.5">2026-11-30 ~ 2027-01-15</span>
+                                <span class="text-xs text-slate-500 block">운영 허용 기간 및 기준</span>
+                                <span id="selected-space-period" class="text-xs font-semibold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-md inline-block mt-0.5">2026-11-30 ~ 2027-01-15 (평일만)</span>
                             </div>
                         </div>
 
@@ -202,24 +202,25 @@
                                 <input type="date" id="rental-date" required
                                     class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-slate-800 font-medium focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition">
                             </div>
-                            <div id="weekend-notice" class="hidden mt-2 text-xs bg-amber-50 text-amber-800 border border-amber-200 rounded-lg px-3 py-2 flex items-center gap-2">
-                                <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
-                                <span>주말(토·일) 및 공휴일 이용 시 출입 방법을 학과사무실 조교에게 사전 문의하세요.</span>
+                            <!-- 주말/공휴일 경고 또는 안내 배너 -->
+                            <div id="weekend-notice" class="hidden mt-2 text-xs rounded-lg px-3 py-2 flex items-center gap-2">
+                                <i id="weekend-notice-icon" class="fa-solid fa-triangle-exclamation"></i>
+                                <span id="weekend-notice-text">주말(토·일) 및 공휴일 이용 시 출입 방법을 학과사무실 조교에게 사전 문의하세요.</span>
                             </div>
                         </div>
 
-                        <!-- 1시간 단위 이용 시간대 선택 (복수 선택 지원) -->
+                        <!-- 이용 시간대 선택 (복수 선택 지원) -->
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <label class="block text-sm font-semibold text-slate-700">
-                                    이용 시간대 선택 (1시간 단위 · 복수 선택 가능) <span class="text-red-500">*</span>
+                                    이용 시간대 선택 (복수 선택 가능) <span class="text-red-500">*</span>
                                 </label>
                                 <button type="button" onclick="clearSelectedTimeSlots()" class="text-xs text-slate-500 hover:text-blue-700 underline">
                                     선택 초기화
                                 </button>
                             </div>
                             <div id="time-slots-container" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                                <!-- JS로 1시간 단위 12개 시간대 동적 렌더링 -->
+                                <!-- JS로 시간대 동적 렌더링 -->
                             </div>
                             <div class="mt-2.5 bg-blue-50/70 border border-blue-100 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
                                 <div class="text-slate-600 truncate">
@@ -301,7 +302,7 @@
 
                         <!-- 제출 버튼 -->
                         <div class="pt-2">
-                            <button type="submit"
+                            <button type="submit" id="submit-rental-btn"
                                 class="w-full bg-blue-900 hover:bg-blue-800 active:bg-blue-950 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-base">
                                 <i class="fa-solid fa-paper-plane"></i>
                                 <span>공간 대여 신청하기</span>
@@ -334,7 +335,7 @@
                             </label>
                         </div>
 
-                        <!-- 이미지 표시 영역 (같은 폴더의 '학과사무실.jpg', '자료실.jpg', '기자재실.jpg' 자동 로드) -->
+                        <!-- 이미지 표시 영역 -->
                         <div class="p-4 bg-slate-50/40">
                             <div class="relative w-full aspect-16/10 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center">
                                 <img id="space-photo-img" src="" alt="호실 전경 사진"
@@ -356,7 +357,7 @@
                         </div>
                     </div>
 
-                    <!-- 실시간 예약 현황 카드 (1시간 단위 12개 타임) -->
+                    <!-- 실시간 예약 현황 카드 -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex-grow">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3.5">
                             <div>
@@ -366,10 +367,10 @@
                                 </h3>
                                 <p id="status-board-subtitle" class="text-xs text-slate-500 mt-0.5">학과사무실(임용고사실) · 날짜를 선택하세요</p>
                             </div>
-                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">1시간 단위</span>
+                            <span id="status-board-unit-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">평일 전용</span>
                         </div>
 
-                        <!-- 1시간 단위 가용 여부 요약 리스트 -->
+                        <!-- 시간대 가용 여부 요약 리스트 -->
                         <div id="daily-schedule-list" class="space-y-1.5 max-h-[380px] overflow-y-auto pr-1">
                             <!-- JS로 동적 렌더링 -->
                         </div>
@@ -377,7 +378,8 @@
                         <!-- 범례 -->
                         <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
                             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>신청 가능</span>
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-400"></span>예약 불가 (선착순 접수됨)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-400"></span>예약 불가</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-400"></span>주말/공휴일 운영 제외</span>
                         </div>
                     </div>
                 </div>
@@ -490,16 +492,17 @@
                     </div>
                 </div>
 
-                <!-- 필터 및 검색 바 -->
+                <!-- 필터 및 검색 바 (총 5개 장소 반영) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">장소 필터</label>
                         <select id="filter-space" onchange="renderReservationsTable()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-blue-600 outline-none">
-                            <option value="ALL">전체 장소</option>
-                            <option value="office">학과사무실(임용고사실)</option>
-                            <option value="archive">자료실</option>
-                            <option value="equipment">기자재실</option>
-                            <option value="classroom">사범대학 배정 강의실</option>
+                            <option value="ALL">전체 장소 (5개 공간)</option>
+                            <option value="office">학과사무실(임용고사실 · 1413호)</option>
+                            <option value="archive">자료실 (1412호)</option>
+                            <option value="equipment">기자재실 (1407호)</option>
+                            <option value="classroom_1429">지정 강의실 (1429호)</option>
+                            <option value="classroom_1430">지정 강의실 (1430호)</option>
                         </select>
                     </div>
                     <div>
@@ -572,7 +575,7 @@
 
     <!-- 푸터 (하단 우측 조교 관리 모드 진입 링크 포함) -->
     <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-xs text-slate-500">
-        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="text-center sm:text-left">
                 <p class="font-semibold text-slate-700">사범대학 역사교육과 학과사무실 · 임용고시 2차 지원 행정 시스템</p>
                 <p class="mt-0.5">문의사항 및 긴급 시설 점검 요청은 학과사무실 조교에게 연락 바랍니다.</p>
@@ -843,7 +846,31 @@
 
     <script>
         /**
-         * 1. 공간(장소) 메타데이터 정의
+         * 1. 대한민국 공휴일 정의 (운영 기간 2026.11.30 ~ 2027.01.15 내 공휴일)
+         */
+        const KOREAN_HOLIDAYS = {
+            '2026-12-25': '성탄절(공휴일)',
+            '2027-01-01': '신정(공휴일)'
+        };
+
+        /**
+         * 날짜가 주말(토/일) 또는 공휴일인지 판별하는 함수
+         * @returns {{ restricted: boolean, reason: string }}
+         */
+        function getDateRestrictionInfo(dateStr) {
+            if (!dateStr) return { restricted: false, reason: '' };
+            if (KOREAN_HOLIDAYS[dateStr]) {
+                return { restricted: true, reason: KOREAN_HOLIDAYS[dateStr] };
+            }
+            const dateObj = new Date(dateStr + 'T00:00:00');
+            const day = dateObj.getDay();
+            if (day === 0) return { restricted: true, reason: '일요일(주말)' };
+            if (day === 6) return { restricted: true, reason: '토요일(주말)' };
+            return { restricted: false, reason: '' };
+        }
+
+        /**
+         * 2. 공간(장소) 메타데이터 정의 (총 5개 공간)
          */
         const SPACES = [
             {
@@ -854,7 +881,9 @@
                 startDate: '2026-11-30',
                 endDate: '2027-01-15',
                 periodText: '2026.11.30 ~ 2027.01.15',
-                maxHour: 22,
+                operatingHoursText: '09:00 ~ 17:00 (평일만)',
+                weekdaysOnly: true,
+                slotIds: ['h09', 'h10', 'h11', 'h12', 'h13', 'h14', 'h15', 'h16'],
                 badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
                 icon: 'fa-door-open'
             },
@@ -866,7 +895,9 @@
                 startDate: '2026-12-15',
                 endDate: '2027-01-15',
                 periodText: '2026.12.15 ~ 2027.01.15',
-                maxHour: 22,
+                operatingHoursText: '09:00 ~ 22:00',
+                weekdaysOnly: false,
+                slotIds: ['h09', 'h10', 'h11', 'h12', 'h13', 'h14', 'h15', 'h16', 'h17', 'h18', 'h19', 'h20', 'h21'],
                 badgeColor: 'bg-sky-100 text-sky-800 border-sky-200',
                 icon: 'fa-door-open'
             },
@@ -878,50 +909,92 @@
                 startDate: '2026-12-15',
                 endDate: '2027-01-15',
                 periodText: '2026.12.15 ~ 2027.01.15',
-                maxHour: 22,
+                operatingHoursText: '09:00 ~ 22:00',
+                weekdaysOnly: false,
+                slotIds: ['h09', 'h10', 'h11', 'h12', 'h13', 'h14', 'h15', 'h16', 'h17', 'h18', 'h19', 'h20', 'h21'],
                 badgeColor: 'bg-teal-100 text-teal-800 border-teal-200',
                 icon: 'fa-door-open'
             },
             {
-                id: 'classroom',
-                name: '사범대학 배정 강의실',
-                roomLocation: '호실 미정 (추후 공지)',
-                imageBaseName: '사범대학배정강의실',
+                id: 'classroom_1429',
+                name: '지정 강의실 (1429호)',
+                roomLocation: '사범대학 1429호',
+                imageBaseName: '지정강의실1429',
                 startDate: '2026-12-15',
-                endDate: '2027-01-15',
-                periodText: '2026.12.15 ~ 2027.01.15',
-                maxHour: 17,
+                endDate: '2026-12-28',
+                periodText: '2026.12.15(화) ~ 12.28(월)',
+                operatingHoursText: '09:00 ~ 16:30 (평일만)',
+                weekdaysOnly: true,
+                slotIds: ['h09', 'h10', 'h11', 'h12', 'h13', 'h14', 'h15', 'h16_30'],
                 badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
+                icon: 'fa-chalkboard-user'
+            },
+            {
+                id: 'classroom_1430',
+                name: '지정 강의실 (1430호)',
+                roomLocation: '사범대학 1430호',
+                imageBaseName: '지정강의실1430',
+                startDate: '2026-12-15',
+                endDate: '2026-12-28',
+                periodText: '2026.12.15(화) ~ 12.28(월)',
+                operatingHoursText: '09:00 ~ 16:30 (평일만)',
+                weekdaysOnly: true,
+                slotIds: ['h09', 'h10', 'h11', 'h12', 'h13', 'h14', 'h15', 'h16_30'],
+                badgeColor: 'bg-orange-100 text-orange-800 border-orange-200',
                 icon: 'fa-chalkboard-user'
             }
         ];
 
         /**
-         * 2. 1시간 단위 이용 시간대 정의 (09:00 ~ 22:00, 총 13개 타임)
+         * 3. 이용 시간대 정의 (1시간 단위 + 지정 강의실 16:00~16:30 포함)
          */
         const TIME_SLOTS = [
-            { id: 'h09', startHour: 9, time: '09:00 ~ 10:00' },
-            { id: 'h10', startHour: 10, time: '10:00 ~ 11:00' },
-            { id: 'h11', startHour: 11, time: '11:00 ~ 12:00' },
-            { id: 'h12', startHour: 12, time: '12:00 ~ 13:00' },
-            { id: 'h13', startHour: 13, time: '13:00 ~ 14:00' },
-            { id: 'h14', startHour: 14, time: '14:00 ~ 15:00' },
-            { id: 'h15', startHour: 15, time: '15:00 ~ 16:00' },
-            { id: 'h16', startHour: 16, time: '16:00 ~ 17:00' },
-            { id: 'h17', startHour: 17, time: '17:00 ~ 18:00' },
-            { id: 'h18', startHour: 18, time: '18:00 ~ 19:00' },
-            { id: 'h19', startHour: 19, time: '19:00 ~ 20:00' },
-            { id: 'h20', startHour: 20, time: '20:00 ~ 21:00' },
-            { id: 'h21', startHour: 21, time: '21:00 ~ 22:00' }
+            { id: 'h09', startHour: 9, duration: 1, time: '09:00 ~ 10:00' },
+            { id: 'h10', startHour: 10, duration: 1, time: '10:00 ~ 11:00' },
+            { id: 'h11', startHour: 11, duration: 1, time: '11:00 ~ 12:00' },
+            { id: 'h12', startHour: 12, duration: 1, time: '12:00 ~ 13:00' },
+            { id: 'h13', startHour: 13, duration: 1, time: '13:00 ~ 14:00' },
+            { id: 'h14', startHour: 14, duration: 1, time: '14:00 ~ 15:00' },
+            { id: 'h15', startHour: 15, duration: 1, time: '15:00 ~ 16:00' },
+            { id: 'h16_30', startHour: 16, duration: 0.5, time: '16:00 ~ 16:30' },
+            { id: 'h16', startHour: 16, duration: 1, time: '16:00 ~ 17:00' },
+            { id: 'h17', startHour: 17, duration: 1, time: '17:00 ~ 18:00' },
+            { id: 'h18', startHour: 18, duration: 1, time: '18:00 ~ 19:00' },
+            { id: 'h19', startHour: 19, duration: 1, time: '19:00 ~ 20:00' },
+            { id: 'h20', startHour: 20, duration: 1, time: '20:00 ~ 21:00' },
+            { id: 'h21', startHour: 21, duration: 1, time: '21:00 ~ 22:00' }
         ];
 
         function getAvailableTimeSlotsForSpace(spaceId) {
             const space = SPACES.find(s => s.id === spaceId);
-            const maxHour = space ? space.maxHour : 22;
-            return TIME_SLOTS.filter(slot => slot.startHour < maxHour);
+            if (!space) return TIME_SLOTS;
+            return space.slotIds
+                .map(id => TIME_SLOTS.find(slot => slot.id === id))
+                .filter(Boolean);
         }
 
-        const STORAGE_KEY = 'history_edu_imyoung_rentals_v3';
+        /**
+         * 특정 공간의 허용 기간 내 가장 빠른 유효 날짜(평일 전용인 경우 평일) 계산
+         */
+        function getFirstValidDateForSpace(space) {
+            let curr = new Date(space.startDate + 'T00:00:00');
+            const end = new Date(space.endDate + 'T00:00:00');
+
+            while (curr <= end) {
+                const yyyy = curr.getFullYear();
+                const mm = String(curr.getMonth() + 1).padStart(2, '0');
+                const dd = String(curr.getDate()).padStart(2, '0');
+                const iso = `${yyyy}-${mm}-${dd}`;
+
+                if (!space.weekdaysOnly || !getDateRestrictionInfo(iso).restricted) {
+                    return iso;
+                }
+                curr.setDate(curr.getDate() + 1);
+            }
+            return space.startDate;
+        }
+
+        const STORAGE_KEY = 'history_edu_imyoung_rentals_v4';
         const ADMIN_PW_KEY = 'history_edu_admin_pw_v1';
         const FIREBASE_CFG_KEY = 'history_edu_firebase_cfg_v1';
         const DEFAULT_ADMIN_PW = 'admin1234';
@@ -937,7 +1010,7 @@
         };
 
         /**
-         * 3. 초기 테스트용 샘플 데이터 (신분 구분 및 반려 사유 필드 포함)
+         * 4. 초기 테스트용 샘플 데이터 (신규 운영 기준 반영)
          */
         const INITIAL_SAMPLE_DATA = [
             {
@@ -971,10 +1044,10 @@
                 createdAt: '2026-11-29 14:20'
             },
             {
-                id: 'RES-261130-03',
-                spaceId: 'office',
-                date: '2026-11-30',
-                timeSlotId: 'h18',
+                id: 'RES-261215-03',
+                spaceId: 'classroom_1429',
+                date: '2026-12-15',
+                timeSlotId: 'h15',
                 studentName: '선덕여왕',
                 phone: '010-9876-5432',
                 applicantType: '졸업생',
@@ -983,7 +1056,7 @@
                 note: '졸업생 스터디 팀입니다.',
                 status: 'PENDING',
                 rejectReason: '',
-                createdAt: '2026-11-29 16:05'
+                createdAt: '2026-12-10 16:05'
             },
             {
                 id: 'RES-261215-04',
@@ -1287,7 +1360,7 @@
         }
 
         // ==========================================
-        // STEP 1: 장소 카드 렌더링 및 선택 처리
+        // STEP 1: 장소 카드 렌더링 (5개 카드) 및 선택 처리
         // ==========================================
         function renderSpaceCards() {
             const container = document.getElementById('space-cards-container');
@@ -1295,27 +1368,27 @@
                 const isSelected = space.id === state.selectedSpaceId;
                 return `
                     <div onclick="selectSpace('${space.id}')"
-                         class="space-card cursor-pointer rounded-xl border-2 p-4 sm:p-5 flex flex-col justify-between ${isSelected ? 'space-card-selected' : 'border-slate-200 bg-white hover:border-blue-300'}">
+                         class="space-card cursor-pointer rounded-xl border-2 p-4 flex flex-col justify-between ${isSelected ? 'space-card-selected' : 'border-slate-200 bg-white hover:border-blue-300'}">
                         <div>
-                            <div class="flex items-start justify-between gap-2 mb-2.5">
-                                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-md border ${space.badgeColor}">
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-0.5 rounded-md border ${space.badgeColor}">
                                     <i class="fa-solid ${space.icon}"></i>
                                     <span>${space.roomLocation}</span>
                                 </span>
-                                ${isSelected ? '<i class="fa-solid fa-circle-check text-blue-700 text-lg"></i>' : '<i class="fa-regular fa-circle text-slate-300 text-lg"></i>'}
+                                ${isSelected ? '<i class="fa-solid fa-circle-check text-blue-700 text-base shrink-0"></i>' : '<i class="fa-regular fa-circle text-slate-300 text-base shrink-0"></i>'}
                             </div>
-                            <h4 class="font-bold text-slate-900 text-base mt-1">${space.name}</h4>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-1 leading-snug">${space.name}</h4>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs">
-                            <div class="flex items-center justify-between">
-                                <span class="text-slate-500 font-medium">대여 가능 기간</span>
-                                <span class="font-bold ${isSelected ? 'text-blue-800' : 'text-slate-700'} bg-slate-100 px-2 py-0.5 rounded">
+                        <div class="mt-3.5 pt-2.5 border-t border-slate-100 space-y-1.5 text-[11px]">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-slate-500 font-medium shrink-0">대여 기간</span>
+                                <span class="font-bold ${isSelected ? 'text-blue-800' : 'text-slate-700'} bg-slate-100 px-1.5 py-0.5 rounded text-right">
                                     ${space.periodText}
                                 </span>
                             </div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-slate-500 font-medium">운영 시간</span>
-                                <span class="font-semibold text-slate-700">09:00 ~ ${String(space.maxHour).padStart(2, '0')}:00</span>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-slate-500 font-medium shrink-0">운영 시간</span>
+                                <span class="font-semibold ${space.weekdaysOnly ? 'text-rose-700' : 'text-slate-700'} text-right">${space.operatingHoursText}</span>
                             </div>
                         </div>
                     </div>
@@ -1334,7 +1407,16 @@
 
             document.getElementById('selected-space-title').textContent = space.name;
             document.getElementById('selected-space-room').textContent = space.roomLocation;
-            document.getElementById('selected-space-period').textContent = `${space.startDate} ~ ${space.endDate}`;
+            document.getElementById('selected-space-period').textContent = `${space.startDate} ~ ${space.endDate}${space.weekdaysOnly ? ' · 평일만' : ''}`;
+
+            const unitBadge = document.getElementById('status-board-unit-badge');
+            if (space.weekdaysOnly) {
+                unitBadge.textContent = '평일 전용 · 주말/공휴일 불가';
+                unitBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+            } else {
+                unitBadge.textContent = '1시간 단위 · 전일 운영';
+                unitBadge.className = 'text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+            }
 
             document.getElementById('photo-card-title').textContent = `${space.name} 전경`;
             document.getElementById('photo-card-room').textContent = space.roomLocation;
@@ -1345,12 +1427,16 @@
             dateInput.min = space.startDate;
             dateInput.max = space.endDate;
 
-            if (!dateInput.value || dateInput.value < space.startDate || dateInput.value > space.endDate) {
-                dateInput.value = space.startDate;
+            const currentVal = dateInput.value;
+            const isOutOfRange = !currentVal || currentVal < space.startDate || currentVal > space.endDate;
+            const isRestrictedDay = space.weekdaysOnly && currentVal && getDateRestrictionInfo(currentVal).restricted;
+
+            if (isOutOfRange || isRestrictedDay) {
+                dateInput.value = getFirstValidDateForSpace(space);
             }
             state.selectedDate = dateInput.value;
 
-            checkWeekendNotice(state.selectedDate);
+            updateDateAndRestrictionUI(state.selectedDate);
             updateSelectedSlotsSummary();
             renderTimeSlotButtons();
             renderDailySchedule();
@@ -1416,7 +1502,7 @@
         }
 
         // ==========================================
-        // 날짜 변경 및 주말 안내
+        // 날짜 변경 및 평일/주말·공휴일 제한 안내
         // ==========================================
         document.getElementById('rental-date').addEventListener('change', (e) => {
             const val = e.target.value;
@@ -1426,36 +1512,64 @@
 
             if (val < space.startDate || val > space.endDate) {
                 showToast(`[${space.name}]은(는) ${space.startDate} ~ ${space.endDate} 기간만 신청 가능합니다.`, 'error');
-                e.target.value = space.startDate;
-                state.selectedDate = space.startDate;
+                const fallbackDate = getFirstValidDateForSpace(space);
+                e.target.value = fallbackDate;
+                state.selectedDate = fallbackDate;
             } else {
                 state.selectedDate = val;
             }
 
             state.selectedTimeSlotIds = [];
             updateSelectedSlotsSummary();
-            checkWeekendNotice(state.selectedDate);
+            updateDateAndRestrictionUI(state.selectedDate);
             renderTimeSlotButtons();
             renderDailySchedule();
         });
 
-        function checkWeekendNotice(dateStr) {
+        function isCurrentSelectionRestrictedByHolidayOrWeekend() {
+            const space = SPACES.find(s => s.id === state.selectedSpaceId);
+            if (!space || !space.weekdaysOnly) return { restricted: false, reason: '' };
+            return getDateRestrictionInfo(state.selectedDate);
+        }
+
+        function updateDateAndRestrictionUI(dateStr) {
             const noticeEl = document.getElementById('weekend-notice');
+            const noticeIcon = document.getElementById('weekend-notice-icon');
+            const noticeText = document.getElementById('weekend-notice-text');
+            const submitBtn = document.getElementById('submit-rental-btn');
+
             if (!dateStr) {
                 noticeEl.classList.add('hidden');
                 return;
             }
-            const dateObj = new Date(dateStr + 'T00:00:00');
-            const day = dateObj.getDay();
-            if (day === 0 || day === 6) {
+
+            const space = SPACES.find(s => s.id === state.selectedSpaceId);
+            const restriction = getDateRestrictionInfo(dateStr);
+
+            if (restriction.restricted) {
                 noticeEl.classList.remove('hidden');
+                if (space && space.weekdaysOnly) {
+                    noticeEl.className = 'mt-2 text-xs bg-rose-50 text-rose-800 border border-rose-200 rounded-lg px-3 py-2.5 flex items-center gap-2 font-semibold';
+                    noticeIcon.className = 'fa-solid fa-ban text-rose-600 shrink-0';
+                    noticeText.textContent = `선택하신 날짜(${dateStr}, ${restriction.reason})는 대여 불가일입니다. [${space.name}]은(는) 평일만 대여 가능하며 주말 및 공휴일에는 대여가 불가합니다.`;
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                } else {
+                    noticeEl.className = 'mt-2 text-xs bg-amber-50 text-amber-800 border border-amber-200 rounded-lg px-3 py-2 flex items-center gap-2';
+                    noticeIcon.className = 'fa-solid fa-triangle-exclamation text-amber-600 shrink-0';
+                    noticeText.textContent = `주말(토·일) 및 공휴일(${restriction.reason}) 이용 시 출입 방법을 학과사무실 조교에게 사전 문의하세요.`;
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
             } else {
                 noticeEl.classList.add('hidden');
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
             }
         }
 
         // ==========================================
-        // 1시간 단위 시간대 선택 및 현황 렌더링 (타인 이름/연락처 비노출!)
+        // 이용 시간대 선택 및 현황 렌더링 (타인 이름/연락처 비노출)
         // ==========================================
         function getSlotReservation(spaceId, dateStr, slotId) {
             return state.reservations.find(r => 
@@ -1471,8 +1585,19 @@
             const spaceId = state.selectedSpaceId;
             const dateStr = state.selectedDate;
             const availableSlots = getAvailableTimeSlotsForSpace(spaceId);
+            const restriction = isCurrentSelectionRestrictedByHolidayOrWeekend();
 
             container.innerHTML = availableSlots.map(slot => {
+                if (restriction.restricted) {
+                    return `
+                        <button type="button" disabled
+                            class="p-2.5 rounded-xl border border-rose-200 bg-rose-50/70 text-rose-400 cursor-not-allowed flex flex-col items-center justify-center text-center">
+                            <span class="text-xs font-bold tracking-tight">${slot.time}</span>
+                            <span class="text-[11px] font-semibold mt-1 px-1.5 py-0.2 rounded bg-rose-100 text-rose-600">주말/공휴일 불가</span>
+                        </button>
+                    `;
+                }
+
                 const existing = getSlotReservation(spaceId, dateStr, slot.id);
                 const isBooked = Boolean(existing);
                 const isSelected = state.selectedTimeSlotIds.includes(slot.id);
@@ -1504,6 +1629,10 @@
         }
 
         function toggleTimeSlot(slotId) {
+            if (isCurrentSelectionRestrictedByHolidayOrWeekend().restricted) {
+                showToast('평일만 대여 가능한 공간입니다. 다른 평일 날짜를 선택해주세요.', 'error');
+                return;
+            }
             const idx = state.selectedTimeSlotIds.indexOf(slotId);
             if (idx > -1) {
                 state.selectedTimeSlotIds.splice(idx, 1);
@@ -1536,13 +1665,19 @@
                 return;
             }
 
+            let totalHours = 0;
             const selectedTimes = state.selectedTimeSlotIds.map(id => {
                 const found = TIME_SLOTS.find(s => s.id === id);
-                return found ? found.time : id;
+                if (found) {
+                    totalHours += (found.duration || 1);
+                    return found.time;
+                }
+                totalHours += 1;
+                return id;
             });
 
             textEl.textContent = selectedTimes.join(', ');
-            countEl.textContent = `총 ${selectedTimes.length}시간`;
+            countEl.textContent = `총 ${totalHours}시간`;
         }
 
         function renderDailySchedule() {
@@ -1551,8 +1686,25 @@
             const subtitle = document.getElementById('status-board-subtitle');
             const listContainer = document.getElementById('daily-schedule-list');
             const availableSlots = getAvailableTimeSlotsForSpace(space.id);
+            const restriction = isCurrentSelectionRestrictedByHolidayOrWeekend();
 
-            subtitle.textContent = `${space.name} (${space.roomLocation}) · ${dateStr || '날짜 미선택'} (09:00~${String(space.maxHour).padStart(2, '0')}:00)`;
+            subtitle.textContent = `${space.name} (${space.roomLocation}) · ${dateStr || '날짜 미선택'} (${space.operatingHoursText})`;
+
+            if (restriction.restricted) {
+                listContainer.innerHTML = `
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-5 text-center my-2">
+                        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-2">
+                            <i class="fa-solid fa-calendar-xmark text-lg"></i>
+                        </div>
+                        <p class="text-sm font-bold text-rose-900">주말/공휴일 대여 불가 (${restriction.reason})</p>
+                        <p class="text-xs text-rose-700 mt-1 leading-relaxed">
+                            <strong>${space.name}</strong>은(는) 평일(${space.operatingHoursText})만 운영되며,<br>
+                            토·일요일 및 공휴일(성탄절·신정)에는 대여할 수 없습니다.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
 
             listContainer.innerHTML = availableSlots.map(slot => {
                 const res = getSlotReservation(space.id, dateStr, slot.id);
@@ -1633,14 +1785,21 @@
                 showToast(`선택한 장소의 대여 가능 기간(${space.startDate} ~ ${space.endDate})을 확인해주세요.`, 'error');
                 return;
             }
+            if (space.weekdaysOnly) {
+                const restriction = getDateRestrictionInfo(dateVal);
+                if (restriction.restricted) {
+                    showToast(`[${space.name}]은(는) 평일만 대여 가능하며 주말 및 공휴일(${restriction.reason})에는 대여가 불가합니다.`, 'error');
+                    return;
+                }
+            }
             if (selectedSlotIds.length === 0) {
-                showToast('이용하실 1시간 단위 시간대를 최소 1개 이상 선택해주세요.', 'error');
+                showToast('이용하실 시간대를 최소 1개 이상 선택해주세요.', 'error');
                 return;
             }
             const allowedSlotIds = new Set(getAvailableTimeSlotsForSpace(space.id).map(s => s.id));
             for (const slotId of selectedSlotIds) {
                 if (!allowedSlotIds.has(slotId)) {
-                    showToast(`[${space.name}]은(는) 09:00 ~ ${String(space.maxHour).padStart(2, '0')}:00까지만 신청 가능합니다.`, 'error');
+                    showToast(`[${space.name}]의 허용 운영 시간(${space.operatingHoursText}) 외 시간대는 신청할 수 없습니다.`, 'error');
                     return;
                 }
                 const duplicate = getSlotReservation(space.id, dateVal, slotId);
@@ -1675,9 +1834,13 @@
             const createdStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
             const dateCompact = dateVal.replace(/-/g, '').slice(2);
 
+            let totalSubmittedHours = 0;
             const createdItems = [];
             for (let idx = 0; idx < selectedSlotIds.length; idx++) {
                 const slotId = selectedSlotIds[idx];
+                const slotMeta = TIME_SLOTS.find(s => s.id === slotId);
+                totalSubmittedHours += (slotMeta?.duration || 1);
+
                 const randomSuffix = Math.floor(10 + Math.random() * 89) + idx;
                 const newId = `RES-${dateCompact}-${String(randomSuffix).padStart(2, '0')}`;
                 const newItem = {
@@ -1725,7 +1888,7 @@
 
             renderTimeSlotButtons();
             renderDailySchedule();
-            showToast(`총 ${createdItems.length}시간 대여 신청이 접수되었습니다! [내 신청 상태 조회]에서 확인하실 수 있습니다.`, 'success');
+            showToast(`총 ${totalSubmittedHours}시간(${createdItems.length}건) 대여 신청이 접수되었습니다! [내 신청 상태 조회]에서 확인하실 수 있습니다.`, 'success');
         });
 
         // ==========================================
