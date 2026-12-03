@@ -189,7 +189,7 @@
                             </div>
                             <div class="sm:text-right">
                                 <span class="text-xs text-slate-500 block">운영 허용 기간 및 기준</span>
-                                <span id="selected-space-period" class="text-xs font-semibold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-md inline-block mt-0.5">2026-11-30 ~ 2027-01-15 (평일만)</span>
+                                <span id="selected-space-period" class="text-xs font-semibold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-md inline-block mt-0.5">2026-11-30 ~ 2027-01-21 · 평일만</span>
                             </div>
                         </div>
 
@@ -202,7 +202,7 @@
                                 <input type="date" id="rental-date" required
                                     class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-slate-800 font-medium focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition">
                             </div>
-                            <!-- 주말/공휴일 경고 또는 안내 배너 -->
+                            <!-- 주말/공휴일/기간 제한 경고 또는 안내 배너 -->
                             <div id="weekend-notice" class="hidden mt-2 text-xs rounded-lg px-3 py-2 flex items-center gap-2">
                                 <i id="weekend-notice-icon" class="fa-solid fa-triangle-exclamation"></i>
                                 <span id="weekend-notice-text">주말(토·일) 및 공휴일 이용 시 출입 방법을 학과사무실 조교에게 사전 문의하세요.</span>
@@ -379,7 +379,7 @@
                         <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
                             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>신청 가능</span>
                             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-400"></span>예약 불가</span>
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-400"></span>주말/공휴일 운영 제외</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-400"></span>제한/기간외 불가</span>
                         </div>
                     </div>
                 </div>
@@ -770,7 +770,6 @@
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // 전역에서 호출할 수 있도록 Firebase 헬퍼 노출
         window.FirebaseBridge = {
             enabled: false,
             db: null,
@@ -846,11 +845,30 @@
 
     <script>
         /**
-         * 1. 대한민국 공휴일 정의 (운영 기간 2026.11.30 ~ 2027.01.15 내 공휴일)
+         * 1. 대한민국 공휴일 및 대체공휴일 정의 (2026.12 ~ 2027)
          */
         const KOREAN_HOLIDAYS = {
             '2026-12-25': '성탄절(공휴일)',
-            '2027-01-01': '신정(공휴일)'
+            '2027-01-01': '신정(공휴일)',
+            '2027-02-06': '설날 전날(공휴일)',
+            '2027-02-07': '설날(공휴일)',
+            '2027-02-08': '설날 다음날(공휴일)',
+            '2027-02-09': '설날 대체공휴일',
+            '2027-03-01': '삼일절(공휴일)',
+            '2027-05-05': '어린이날(공휴일)',
+            '2027-05-13': '부처님오신날(공휴일)',
+            '2027-06-06': '현충일(공휴일)',
+            '2027-08-15': '광복절(공휴일)',
+            '2027-08-16': '광복절 대체공휴일',
+            '2027-09-14': '추석 전날(공휴일)',
+            '2027-09-15': '추석(공휴일)',
+            '2027-09-16': '추석 다음날(공휴일)',
+            '2027-10-03': '개천절(공휴일)',
+            '2027-10-04': '개천절 대체공휴일',
+            '2027-10-09': '한글날(공휴일)',
+            '2027-10-11': '한글날 대체공휴일',
+            '2027-12-25': '성탄절(공휴일)',
+            '2027-12-27': '성탄절 대체공휴일'
         };
 
         /**
@@ -871,6 +889,9 @@
 
         /**
          * 2. 공간(장소) 메타데이터 정의 (총 5개 공간)
+         * - 학과사무실(임용고사실): 2026-11-30 ~ 2027-01-21
+         * - 자료실, 기자재실: 2026-12-15 ~ 2027-01-21
+         * - 지정 강의실 2곳(1429호, 1430호): 2026-12-15 ~ 2026-12-28 (2026-12-29 이후 차단)
          */
         const SPACES = [
             {
@@ -879,8 +900,8 @@
                 roomLocation: '사범대학 1호관 1413호',
                 imageBaseName: '학과사무실',
                 startDate: '2026-11-30',
-                endDate: '2027-01-15',
-                periodText: '2026.11.30 ~ 2027.01.15',
+                endDate: '2027-01-21',
+                periodText: '2026.11.30 ~ 2027.01.21',
                 operatingHoursText: '09:00 ~ 17:00 (평일만)',
                 weekdaysOnly: true,
                 slotIds: ['h09', 'h10', 'h11', 'h12', 'h13', 'h14', 'h15', 'h16'],
@@ -893,8 +914,8 @@
                 roomLocation: '사범대학 1412호',
                 imageBaseName: '자료실',
                 startDate: '2026-12-15',
-                endDate: '2027-01-15',
-                periodText: '2026.12.15 ~ 2027.01.15',
+                endDate: '2027-01-21',
+                periodText: '2026.12.15 ~ 2027.01.21',
                 operatingHoursText: '09:00 ~ 22:00',
                 weekdaysOnly: false,
                 slotIds: ['h09', 'h10', 'h11', 'h12', 'h13', 'h14', 'h15', 'h16', 'h17', 'h18', 'h19', 'h20', 'h21'],
@@ -907,8 +928,8 @@
                 roomLocation: '사범대학 1407호',
                 imageBaseName: '기자재실',
                 startDate: '2026-12-15',
-                endDate: '2027-01-15',
-                periodText: '2026.12.15 ~ 2027.01.15',
+                endDate: '2027-01-21',
+                periodText: '2026.12.15 ~ 2027.01.21',
                 operatingHoursText: '09:00 ~ 22:00',
                 weekdaysOnly: false,
                 slotIds: ['h09', 'h10', 'h11', 'h12', 'h13', 'h14', 'h15', 'h16', 'h17', 'h18', 'h19', 'h20', 'h21'],
@@ -994,12 +1015,52 @@
             return space.startDate;
         }
 
+        /**
+         * 현재 선택된 공간 및 날짜에 대한 대여 차단 여부 판별
+         * - 2026-12-29 이후 지정 강의실 차단 포함
+         * - 공간별 시작일/종료일 범위 검사
+         * - 평일 전용 공간의 주말·공휴일 차단 (조교 관리자 모드 인증 시 예외 허용)
+         */
+        function evaluateSpaceAndDateBooking(spaceId = state.selectedSpaceId, dateStr = state.selectedDate) {
+            const space = SPACES.find(s => s.id === spaceId);
+            if (!space) return { blocked: false, type: null, reason: '', message: '' };
+
+            const isAdminBypass = Boolean(state.isAdminAuthenticated);
+
+            if (dateStr) {
+                if (dateStr < space.startDate || dateStr > space.endDate) {
+                    const afterCutoffText = (spaceId === 'classroom_1429' || spaceId === 'classroom_1430') && dateStr >= '2026-12-29'
+                        ? '지정 강의실은 2026-12-28까지만 대여 가능하며 2026-12-29 이후 이용이 제한됩니다.'
+                        : `[${space.name}]은(는) ${space.startDate} ~ ${space.endDate} 기간만 대여 가능합니다.`;
+                    return {
+                        blocked: true,
+                        type: 'period',
+                        reason: `${space.startDate} ~ ${space.endDate} 기간 외`,
+                        message: `${afterCutoffText} (${dateStr} 선택 불가)`
+                    };
+                }
+
+                if (space.weekdaysOnly && !isAdminBypass) {
+                    const restriction = getDateRestrictionInfo(dateStr);
+                    if (restriction.restricted) {
+                        return {
+                            blocked: true,
+                            type: 'holiday',
+                            reason: restriction.reason,
+                            message: `[${space.name}]은(는) 평일만 대여 가능하며 ${restriction.reason}(${dateStr})에는 대여가 불가합니다.`
+                        };
+                    }
+                }
+            }
+
+            return { blocked: false, type: null, reason: '', message: '' };
+        }
+
         const STORAGE_KEY = 'history_edu_imyoung_rentals_v4';
         const ADMIN_PW_KEY = 'history_edu_admin_pw_v1';
         const FIREBASE_CFG_KEY = 'history_edu_firebase_cfg_v1';
         const DEFAULT_ADMIN_PW = 'admin1234';
 
-        // 기본 내장된 Firebase 실시간 DB 설정 (history-space-rental)
         const DEFAULT_FIREBASE_CONFIG = {
             apiKey: "AIzaSyBKYQLMDIVHZjbz5kbdHWE1x7AkuegS4oE",
             authDomain: "history-space-rental.firebaseapp.com",
@@ -1010,7 +1071,7 @@
         };
 
         /**
-         * 4. 초기 테스트용 샘플 데이터 (신규 운영 기준 반영)
+         * 4. 초기 테스트용 샘플 데이터
          */
         const INITIAL_SAMPLE_DATA = [
             {
@@ -1075,9 +1136,8 @@
             }
         ];
 
-        // 애플리케이션 전역 상태
         let state = {
-            currentView: 'apply',    // 'apply' | 'lookup' | 'admin'
+            currentView: 'apply',
             isAdminAuthenticated: false,
             selectedSpaceId: 'office',
             selectedDate: '2026-11-30',
@@ -1098,7 +1158,6 @@
             setupPhoneFormatter('lookup-phone');
             updateManageStats();
 
-            // 저장된 커스텀 Firebase 설정이 있으면 우선 사용, 없으면 기본 내장된 설정으로 자동 연결
             const savedFbCfg = localStorage.getItem(FIREBASE_CFG_KEY);
             if (window.FirebaseBridge) {
                 try {
@@ -1109,7 +1168,6 @@
                 }
             }
 
-            // URL 해시가 #admin 인 경우 관리자 인증 모달 즉시 오픈
             if (window.location.hash === '#admin') {
                 requestAdminAccess();
             }
@@ -1138,7 +1196,6 @@
             }
         }
 
-        // Firebase 실시간 스냅샷 수신 콜백
         window.onRemoteReservationsUpdated = function(remoteList) {
             state.reservations = remoteList;
             updateManageStats();
@@ -1200,6 +1257,7 @@
             if (tabName === 'apply') {
                 applySec.classList.remove('hidden');
                 applyBtn.classList.add('tab-active');
+                updateDateAndRestrictionUI(state.selectedDate);
                 renderDailySchedule();
                 renderTimeSlotButtons();
             } else if (tabName === 'lookup') {
@@ -1276,7 +1334,6 @@
             showToast('신청자 화면으로 복귀했습니다.', 'info');
         }
 
-        // 비밀번호 변경 모달
         function openChangePasswordModal() {
             document.getElementById('new-admin-pw').value = '';
             document.getElementById('confirm-admin-pw').value = '';
@@ -1307,7 +1364,6 @@
             showToast('관리자 비밀번호가 성공적으로 변경되었습니다.', 'success');
         }
 
-        // Firebase 설정 모달
         function openFirebaseConfigModal() {
             const saved = localStorage.getItem(FIREBASE_CFG_KEY) || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
             document.getElementById('firebase-config-textarea').value = saved;
@@ -1429,7 +1485,7 @@
 
             const currentVal = dateInput.value;
             const isOutOfRange = !currentVal || currentVal < space.startDate || currentVal > space.endDate;
-            const isRestrictedDay = space.weekdaysOnly && currentVal && getDateRestrictionInfo(currentVal).restricted;
+            const isRestrictedDay = space.weekdaysOnly && !state.isAdminAuthenticated && currentVal && getDateRestrictionInfo(currentVal).restricted;
 
             if (isOutOfRange || isRestrictedDay) {
                 dateInput.value = getFirstValidDateForSpace(space);
@@ -1502,7 +1558,7 @@
         }
 
         // ==========================================
-        // 날짜 변경 및 평일/주말·공휴일 제한 안내
+        // 날짜 변경 및 운영 기간 / 평일·주말·공휴일 제한 안내
         // ==========================================
         document.getElementById('rental-date').addEventListener('change', (e) => {
             const val = e.target.value;
@@ -1511,7 +1567,8 @@
             if (!val) return;
 
             if (val < space.startDate || val > space.endDate) {
-                showToast(`[${space.name}]은(는) ${space.startDate} ~ ${space.endDate} 기간만 신청 가능합니다.`, 'error');
+                const check = evaluateSpaceAndDateBooking(space.id, val);
+                showToast(check.message, 'error');
                 const fallbackDate = getFirstValidDateForSpace(space);
                 e.target.value = fallbackDate;
                 state.selectedDate = fallbackDate;
@@ -1526,10 +1583,8 @@
             renderDailySchedule();
         });
 
-        function isCurrentSelectionRestrictedByHolidayOrWeekend() {
-            const space = SPACES.find(s => s.id === state.selectedSpaceId);
-            if (!space || !space.weekdaysOnly) return { restricted: false, reason: '' };
-            return getDateRestrictionInfo(state.selectedDate);
+        function isCurrentSelectionRestricted() {
+            return evaluateSpaceAndDateBooking(state.selectedSpaceId, state.selectedDate);
         }
 
         function updateDateAndRestrictionUI(dateStr) {
@@ -1544,23 +1599,23 @@
             }
 
             const space = SPACES.find(s => s.id === state.selectedSpaceId);
-            const restriction = getDateRestrictionInfo(dateStr);
+            const evaluation = evaluateSpaceAndDateBooking(state.selectedSpaceId, dateStr);
+            const holidayInfo = getDateRestrictionInfo(dateStr);
 
-            if (restriction.restricted) {
+            if (evaluation.blocked) {
                 noticeEl.classList.remove('hidden');
-                if (space && space.weekdaysOnly) {
-                    noticeEl.className = 'mt-2 text-xs bg-rose-50 text-rose-800 border border-rose-200 rounded-lg px-3 py-2.5 flex items-center gap-2 font-semibold';
-                    noticeIcon.className = 'fa-solid fa-ban text-rose-600 shrink-0';
-                    noticeText.textContent = `선택하신 날짜(${dateStr}, ${restriction.reason})는 대여 불가일입니다. [${space.name}]은(는) 평일만 대여 가능하며 주말 및 공휴일에는 대여가 불가합니다.`;
-                    submitBtn.disabled = true;
-                    submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                } else {
-                    noticeEl.className = 'mt-2 text-xs bg-amber-50 text-amber-800 border border-amber-200 rounded-lg px-3 py-2 flex items-center gap-2';
-                    noticeIcon.className = 'fa-solid fa-triangle-exclamation text-amber-600 shrink-0';
-                    noticeText.textContent = `주말(토·일) 및 공휴일(${restriction.reason}) 이용 시 출입 방법을 학과사무실 조교에게 사전 문의하세요.`;
-                    submitBtn.disabled = false;
-                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                }
+                noticeEl.className = 'mt-2 text-xs bg-rose-50 text-rose-800 border border-rose-200 rounded-lg px-3 py-2.5 flex items-center gap-2 font-semibold';
+                noticeIcon.className = 'fa-solid fa-ban text-rose-600 shrink-0';
+                noticeText.textContent = evaluation.message;
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else if (space && !space.weekdaysOnly && holidayInfo.restricted) {
+                noticeEl.classList.remove('hidden');
+                noticeEl.className = 'mt-2 text-xs bg-amber-50 text-amber-800 border border-amber-200 rounded-lg px-3 py-2 flex items-center gap-2';
+                noticeIcon.className = 'fa-solid fa-triangle-exclamation text-amber-600 shrink-0';
+                noticeText.textContent = `주말(토·일) 및 공휴일(${holidayInfo.reason}) 이용 시 출입 방법을 학과사무실 조교에게 사전 문의하세요.`;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
             } else {
                 noticeEl.classList.add('hidden');
                 submitBtn.disabled = false;
@@ -1585,15 +1640,16 @@
             const spaceId = state.selectedSpaceId;
             const dateStr = state.selectedDate;
             const availableSlots = getAvailableTimeSlotsForSpace(spaceId);
-            const restriction = isCurrentSelectionRestrictedByHolidayOrWeekend();
+            const evaluation = isCurrentSelectionRestricted();
 
             container.innerHTML = availableSlots.map(slot => {
-                if (restriction.restricted) {
+                if (evaluation.blocked) {
+                    const badgeLabel = evaluation.type === 'period' ? '기간 외 불가' : '주말/공휴일 불가';
                     return `
                         <button type="button" disabled
                             class="p-2.5 rounded-xl border border-rose-200 bg-rose-50/70 text-rose-400 cursor-not-allowed flex flex-col items-center justify-center text-center">
                             <span class="text-xs font-bold tracking-tight">${slot.time}</span>
-                            <span class="text-[11px] font-semibold mt-1 px-1.5 py-0.2 rounded bg-rose-100 text-rose-600">주말/공휴일 불가</span>
+                            <span class="text-[11px] font-semibold mt-1 px-1.5 py-0.2 rounded bg-rose-100 text-rose-600">${badgeLabel}</span>
                         </button>
                     `;
                 }
@@ -1629,8 +1685,9 @@
         }
 
         function toggleTimeSlot(slotId) {
-            if (isCurrentSelectionRestrictedByHolidayOrWeekend().restricted) {
-                showToast('평일만 대여 가능한 공간입니다. 다른 평일 날짜를 선택해주세요.', 'error');
+            const evaluation = isCurrentSelectionRestricted();
+            if (evaluation.blocked) {
+                showToast(evaluation.message, 'error');
                 return;
             }
             const idx = state.selectedTimeSlotIds.indexOf(slotId);
@@ -1686,21 +1743,21 @@
             const subtitle = document.getElementById('status-board-subtitle');
             const listContainer = document.getElementById('daily-schedule-list');
             const availableSlots = getAvailableTimeSlotsForSpace(space.id);
-            const restriction = isCurrentSelectionRestrictedByHolidayOrWeekend();
+            const evaluation = isCurrentSelectionRestricted();
 
             subtitle.textContent = `${space.name} (${space.roomLocation}) · ${dateStr || '날짜 미선택'} (${space.operatingHoursText})`;
 
-            if (restriction.restricted) {
+            if (evaluation.blocked) {
+                const titleText = evaluation.type === 'period'
+                    ? `대여 기간 제한 (${space.startDate} ~ ${space.endDate})`
+                    : `주말/공휴일 대여 불가 (${evaluation.reason})`;
                 listContainer.innerHTML = `
                     <div class="bg-rose-50 border border-rose-200 rounded-xl p-5 text-center my-2">
                         <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-2">
                             <i class="fa-solid fa-calendar-xmark text-lg"></i>
                         </div>
-                        <p class="text-sm font-bold text-rose-900">주말/공휴일 대여 불가 (${restriction.reason})</p>
-                        <p class="text-xs text-rose-700 mt-1 leading-relaxed">
-                            <strong>${space.name}</strong>은(는) 평일(${space.operatingHoursText})만 운영되며,<br>
-                            토·일요일 및 공휴일(성탄절·신정)에는 대여할 수 없습니다.
-                        </p>
+                        <p class="text-sm font-bold text-rose-900">${titleText}</p>
+                        <p class="text-xs text-rose-700 mt-1 leading-relaxed">${evaluation.message}</p>
                     </div>
                 `;
                 return;
@@ -1721,7 +1778,6 @@
                     `;
                 }
 
-                // 개인정보 보호를 위해 타인의 이름, 인원, 연락처는 전혀 표시하지 않음
                 return `
                     <div class="flex items-center justify-between px-3 py-2 rounded-lg border border-slate-200 bg-slate-100/80">
                         <div class="flex items-center gap-2 min-w-0">
@@ -1781,17 +1837,17 @@
             const finalPurpose = purposeSelect === 'custom' ? purposeCustom : purposeSelect;
             const note = document.getElementById('rental-note').value.trim();
 
-            if (!dateVal || dateVal < space.startDate || dateVal > space.endDate) {
-                showToast(`선택한 장소의 대여 가능 기간(${space.startDate} ~ ${space.endDate})을 확인해주세요.`, 'error');
+            if (!dateVal) {
+                showToast('희망 대여 날짜를 선택해주세요.', 'error');
                 return;
             }
-            if (space.weekdaysOnly) {
-                const restriction = getDateRestrictionInfo(dateVal);
-                if (restriction.restricted) {
-                    showToast(`[${space.name}]은(는) 평일만 대여 가능하며 주말 및 공휴일(${restriction.reason})에는 대여가 불가합니다.`, 'error');
-                    return;
-                }
+
+            const evaluation = evaluateSpaceAndDateBooking(space.id, dateVal);
+            if (evaluation.blocked) {
+                showToast(evaluation.message, 'error');
+                return;
             }
+
             if (selectedSlotIds.length === 0) {
                 showToast('이용하실 시간대를 최소 1개 이상 선택해주세요.', 'error');
                 return;
@@ -1871,7 +1927,6 @@
                 saveLocalReservations();
             }
 
-            // 조회 탭 입력란에 방금 신청한 이름과 연락처를 미리 채워두어 바로 상태 확인 가능하도록 편의 제공
             document.getElementById('lookup-name').value = studentName;
             document.getElementById('lookup-phone').value = phone;
 
@@ -1915,7 +1970,6 @@
                 return item.studentName.trim() === nameVal && itemPhone === normalizedPhone;
             });
 
-            // 최신 날짜순 정렬
             myRecords.sort((a, b) => {
                 if (a.date !== b.date) return b.date.localeCompare(a.date);
                 return a.timeSlotId.localeCompare(b.timeSlotId);
